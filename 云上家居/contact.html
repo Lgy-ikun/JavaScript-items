@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>云上家居</title>
+	<link rel="stylesheet" href="./css/css.css">
+</head>
+
+<body>
+	<header>
+		<nav>
+			<div class="logo">云上家居</div>
+			<ul class="menu">
+				<li><a href="./index.html">首页</a></li>
+				<li><a href="./product.html">产品展示</a>
+					<ul class="submenu">
+						<li><a href="#">产品展示一</a></li>
+
+					</ul>
+				</li>
+				<li><a href="./about.html">关于我们</a>
+				</li>
+				<li><a href="./contact.html">联系我们</a></li>
+				<li><a href="./login.html">登录/注册</a></li>
+			</ul>
+		</nav>
+
+	</header>
+
+	<div class="index-title">
+		<h2>联系我们</h3>
+			<p>Contact Us</p>
+	</div>
+
+	<div class="main about">
+
+		<table width="500" border="0" cellspacing="30" cellpadding="0" style="margin:0 auto;">
+			<tr>
+				<td>姓名：</td>
+				<td><input id="name" name="name" type="text" style="width:400px; height:30px;" /></td>
+			</tr>
+			<tr>
+				<td>手机号码：</td>
+				<td><input id="phone" name="phone" type="tel" style="width:400px; height:30px;" /></td>
+			</tr>
+
+			<tr>
+				<td style="width: 100px;">
+					<div style="width: 100px;"> 咨询的产品：</div>
+				</td>
+				<td>
+					<input type="checkbox" value="" id="chooseAll" />全选&nbsp;
+					<input name="product" type="checkbox" value="" />床上用品&nbsp;
+					<input name="product" type="checkbox" value="" />家居饰品&nbsp;
+					<input name="product" type="checkbox" value="" />居家日用&nbsp;
+					<input name="product" type="checkbox" value="" />收纳用具&nbsp;
+
+				</td>
+			</tr>
+			<tr>
+				<td>内容：</td>
+				<td>
+					<textarea name="content" id="textArea" cols="30" rows="10" style="width:400px;"></textarea>
+					<div id="tip"></div>
+				</td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td><input type="button" id="button"
+						style="width:400px; height:40px;background-color: rgb(0,104,55);color: #fff;" value="提交信息" />
+				</td>
+			</tr>
+		</table>
+	</div>
+
+
+
+	<footer>
+		云上家居版权所有
+	</footer>
+
+
+	<script src="./js/contact.js"></script>
+
+</body>
+
+</html>

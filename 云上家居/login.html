@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云上家居</title>
+    <link rel="stylesheet" href="./css/css.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">云上家居</div>
+            <ul class="menu">
+                <li><a href="./index.html">首页</a></li>
+                <li><a href="./product.html">产品展示</a>
+                    <ul class="submenu">
+                        <li><a href="#">产品展示一</a></li>
+
+                    </ul>
+                </li>
+                <li><a href="./about.html">关于我们</a>
+                </li>
+                <li><a href="./contact.html">联系我们</a></li>
+                <li><a href="./login.html">登录/注册</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+
+    <div class="main login">
+        <div class="login-box">
+            <div class="index-title">
+                <h2>用户注册</h3>
+            </div>
+            <form action="" id="form">
+                <table border="0" cellspacing="30" cellpadding="0" style="margin:0 auto;">
+                    <tr>
+                        <td>用户名：</td>
+                        <td>
+                            <input id="username" name="username" placeholder="请输入用户名" type="text"
+                                style="width:300px; height:30px;" />
+                            <div id="s_username" style="color: red;"></div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>密码：</td>
+                        <td>
+                            <input id="password" name="password" placeholder="请输入密码" type="password"
+                                style="width:300px; height:30px;" />
+                            <div id="s_password" style="color: red;"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>邮箱：</td>
+                        <td>
+                            <input id="email" name="email" placeholder="请输入您的邮箱" type="text"
+                                style="width:300px; height:30px;" />
+                            <div id="s_email" style="color: red;"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>姓名：</td>
+                        <td>
+                            <input id="name" name="name" placeholder="请输入您的姓名" type="text"
+                                style="width:300px; height:30px;" />
+                            <div id="s_name" style="color: red;"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>手机：</td>
+                        <td>
+                            <input id="tel" name="tel" placeholder="请输入您的手机号" type="text"
+                                style="width:300px; height:30px;" />
+                            <div id="s_tel" style="color: red;"></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="width: 50px;">
+                            <div style="width: 100px;"> 性别：</div>
+                        </td>
+                        <td>
+
+                            <input name="sex" type="radio" checked value="" />男&nbsp;
+                            <input name="sex" type="radio" value="" />女&nbsp;
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>出生日期：</td>
+                        <td><input id="date" name="date" type="date" style="width:300px; height:30px;" /></td>
+                    </tr>
+
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>
+                            <input type="submit" id="btn_sub"
+                                style="width:300px; height:40px;background-color: rgb(0,104,55);color: #fff;"
+                                value="立即注册" />
+                            <div style="margin-top: 10px;">已有账户？ <a href="#">立即登录</a>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <footer>
+        云上家居版权所有
+    </footer>
+
+    <script src="./js/login.js"></script>
+
+
+
+
+
+</body>
+
+</html>

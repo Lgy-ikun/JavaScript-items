@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>输入id和名字查询生物属性</title>
+</head>
+<body>
+  <main>
+    <div class="input">
+      <label for="search-input">用生物名称或者ID检索:</label>
+      <input id="search-input" type="text" required>
+      <button id="search-button">search</button>
+    </div>
+    <div class="output">
+      <div class="output-top">
+        <div class="name-and-id">
+          <span id="creature-name"></span>
+          <span id="creature-id"></span>
+        </div>
+        <div class="weight-and-height">
+          <span id="weight"></span>
+          <span id="height"></span>
+        </div>
+        <div id="types"></div>
+        <div>
+          <div id="skill-name"></div>
+          <div id="skill-description"></div>
+        </div>
+      </div>
+      <div class="output-bottom">
+        <table>
+          <tbody>
+            <tr>
+              <th>Base</th>
+              <th>Stats</th>
+            </tr>
+            <tr>
+              <td>HP:</td>
+              <td id="hp"></td>
+            </tr>
+            <tr>
+              <td>Attack:</td>
+              <td id="attack"></td>
+            </tr>
+            <tr>
+              <td>Defense:</td>
+              <td id="defense"></td>
+            </tr>
+            <tr>
+              <td>Sp. Attack:</td>
+              <td id="special-attack"></td>
+            </tr>
+            <tr>
+              <td>Sp. Defense:</td>
+              <td id="special-defense"></td>
+            </tr>
+            <tr>
+              <td>Speed:</td>
+              <td id="speed"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

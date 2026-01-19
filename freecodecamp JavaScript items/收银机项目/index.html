@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收银机项目</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header><h1 id="title">收银机项目</h1></header>
+    <main>
+        <div id="change-due"></div>
+        <div class="input-div">
+            <label for="cash">输入你给收银员的现金：</label>
+            <input id="cash" type="number" placeholder="例如：100">
+            <button id="purchase-btn">购买</button>
+        </div>
+        <div class="container">
+            <div>
+                <div class="top-ctn">
+                    <span id="total"></span>
+                </div>
+                <div class="middle-ctn"></div>
+            </div>
+            <div class="bottom-ctn">
+                <div id="drawer-change">
+                    <h3>抽屉剩余金额变化:</h3>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

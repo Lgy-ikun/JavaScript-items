@@ -1,0 +1,79 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  background-color: rgb(2, 2, 60);
+}
+main {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  row-gap: 20px;
+  background-color: white;
+  width: 800px;
+  padding: 20px 20px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+}
+#input-div {
+  height: 50px;
+  display: flex;
+  column-gap: 7px;
+}
+#text-input {
+  padding-left: 130px;
+}
+.input-focused {
+  border: 1px solid rgb(125, 2, 200);
+  border-bottom: 3px solid rgb(125, 2, 200);
+}
+.input-unfocused {
+  border:1px solid transparent;
+  border-bottom: 1px solid rgb(125, 2, 200);
+}
+#check-btn {
+  height: 50px;
+  width: 100px;
+  background-color: rgb(125, 2, 200);
+  color: white;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+#check-btn:hover{
+  background-color: rgb(100, 0, 170);
+  transform: translateY(1px);
+}
+#result {
+  display: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: rgb(150,150,150);
+  height: 50px;
+  width: 400px;
+  background-color: rgb(220,220,220);
+  text-align: center;
+}
+.remind {
+  height: 150px;
+  width: 800px;
+  border-radius: 20px;
+  background-color: rgb(100, 200, 100);
+  padding: 20px; 
+}
+#remind-p {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}

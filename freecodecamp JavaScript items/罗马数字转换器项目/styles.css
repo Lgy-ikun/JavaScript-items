@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+html {
+  background: linear-gradient(135deg, #6b6bd8, #4a4a9e);
+  min-height: 100vh;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #2c3e50;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  padding: 20px;
+}
+
+h1 {
+  color: white;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}
+
+#number-container {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+#input {
+  width: 260px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  background-color: white;
+  border: 2px solid #6b6bd8;
+  border-radius: 12px;
+  padding: 0 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.input-sp {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #4a4a9e;
+  font-weight: 500;
+}
+
+#number {
+  height: 38px;
+  padding: 0 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+#number:focus {
+  outline: none;
+  border-color: #6b6bd8;
+  box-shadow: 0 0 0 2px rgba(107, 107, 216, 0.2);
+}
+
+#convert-btn {
+  height: 38px;
+  background-color: #6b6bd8;
+  color: white;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+#convert-btn:hover {
+  background-color: #4a4a9e;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(74, 74, 158, 0.3);
+}
+
+#output {
+  width: 90%;
+  max-width: 500px;
+  max-height:100px;
+  margin-top: 10px;
+  background-color: white;
+  border: 3px solid #f39c12;
+  border-radius: 12px;
+  text-align: center;
+  padding: 15px;
+  font-size: 1.4rem;
+  color: #2c3e50;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: none;
+  line-height: 1.5;
+}
+
+#output span {
+  font-family: 'Times New Roman', Times, serif;
+  color: #6b6bd8;
+  font-size: 1.6rem;
+  font-weight: 600;
+}

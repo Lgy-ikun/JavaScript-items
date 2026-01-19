@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="images/06.png"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/index.css">
+    <title>酷狗音乐</title>
+</head>
+<body>
+   <header id="home">
+    <div id="a_header1">
+        <div class="a_header1_a01">
+            <img src="images/06.png" alt="酷狗" height="80px" width="90px">
+            <input type="text" class="search_input">
+        </div>
+        <div class="a_header1_a02">
+            <ul>
+                <li>音乐人</li>
+                <li>声博创作</li>
+                <li>VIP会员</li>
+                <li>
+                    <div class="denglu_1">
+                        <div class="denglu_2">
+                            <span>登录</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div id="a_header2">
+        <ul>
+            <li class="a_header2_a01"><div class="a_header2_b01"><a style="color: white;font-weight: 700;">首页</a></div></li>
+            <li class="a_header2_a02"><a>榜单</a></li>
+            <li class="a_header2_a03"><a>听书</a></li>
+            <li class="a_header2_a04"><a>直播</a></li>
+            <li class="a_header2_a05"><a>下载酷狗</a></li>
+            <li class="a_header2_a06"><a>商务合作</a></li>
+            <li class="a_header2_a07"><a>更多</a></li>
+        </ul>
+    </div>
+   </header>
+   <div class="container">
+        <div class="scroll">
+            <img src="images/03.jpg" alt="" width="33.33%" height="500px">
+            <img src="images/04.jpg" alt="" width="33.33%" height="500px">
+            <img src="images/05.jpg" alt="" width="33.33%" height="500px">
+        </div>
+        <div class="page">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+        </div>
+        <script>
+           const scroll = document.querySelector('.scroll');
+const indicators = document.querySelectorAll('.page span');
+const container = document.querySelector('.container');
+let index = 0;
+let autoScrollInterval;
+let isTransitioning = false; // 新增：过渡状态标记
+
+// 初始化轮播图
+function initCarousel() {
+    // 确保只初始化一次
+    if (window.carouselInited) return;
+    window.carouselInited = true;
+    
+    // 预加载所有图片（避免切换时闪烁）
+    preloadImages();
+    
+    // 设置初始位置
+    updateSlide(false); // 首次不使用动画
+    
+    // 启动自动轮播（优化定时器逻辑）
+    startAutoScroll();
+    
+    // 为指示器添加点击事件
+    indicators.forEach((indicator, i) => {
+        indicator.addEventListener('click', () => {
+            if (!isTransitioning) { // 避免过渡期间重复操作
+                goToSlide(i);
+            }
+        });
+    });
+    
+    // 鼠标悬停暂停自动轮播（优化事件处理）
+    container.addEventListener('mouseenter', pauseAutoScroll);
+    container.addEventListener('mouseleave', startAutoScroll);
+}
+
+// 预加载所有图片
+function preloadImages() {
+    const images = document.querySelectorAll('.scroll img');
+    images.forEach(img => {
+        const src = img.src;
+        const tempImg = new Image();
+        tempImg.src = src;
+    });
+}
+
+// 更新轮播图显示
+function updateSlide(useTransition = true) {
+    isTransitioning = true;
+    
+    // 控制过渡效果
+    if (useTransition) {
+        scroll.style.transition = 'transform 0.5s cubic-bezier(0.33, 1, 0.68, 1)';
+    } else {
+        scroll.style.transition = 'none';
+    }
+    
+    // 移动scroll容器
+    scroll.style.transform = `translateX(-${index * 33.333}%)`;
+    
+    // 强制回流（确保过渡正确应用）
+    if (!useTransition) {
+        void scroll.offsetWidth; // 触发回流
+    }
+    
+    // 更新指示器状态
+    indicators.forEach((indicator, i) => {
+        if (i === index) {
+            indicator.classList.add('active');
+        } else {
+            indicator.classList.remove('active');
+        }
+    });
+    
+    // 过渡结束后重置状态
+    setTimeout(() => {
+        isTransitioning = false;
+    }, 500);
+}
+
+// 跳转到指定幻灯片
+function goToSlide(i) {
+    if (i === index) return;
+    
+    index = i;
+    updateSlide();
+    resetAutoScroll();
+}
+
+// 下一张
+function nextSlide() {
+    if (isTransitioning) return;
+    
+    index = (index + 1) % 3;
+    updateSlide();
+}
+
+// 开始自动轮播（优化定时器逻辑）
+function startAutoScroll() {
+    // 确保只有一个定时器在运行
+    if (autoScrollInterval) {
+        clearInterval(autoScrollInterval);
+    }
+    
+    autoScrollInterval = setInterval(nextSlide, 5000); // 延长间隔时间到5秒
+}
+
+// 暂停自动轮播
+function pauseAutoScroll() {
+    clearInterval(autoScrollInterval);
+}
+
+// 重置自动轮播计时器（优化逻辑）
+function resetAutoScroll() {
+    pauseAutoScroll();
+    startAutoScroll();
+}
+
+// 页面加载完成后初始化轮播图
+document.addEventListener('DOMContentLoaded', initCarousel);
+        </script> 
+        <div class="download">
+            <div class="download-a">
+                <span class="download-icon download-icon01"></span>
+                <span class="download-xz">下载电脑版</span>
+            </div>
+            <div class="download-a">
+                <span class="download-icon download-icon02"></span>
+                <span class="download-xz">下载iPhone版</span>
+            </div>
+            <div class="download-a">
+                <span class="download-icon download-icon03"></span>
+                <span class="download-xz">下载Android版 </span>
+            </div>
+        </div>
+   </div>
+   <main>
+     <section id="section1">
+        <div class="jing-list">
+            <h1 class="gengduo"><!--这里主要是 精选歌单这一类的标题-->
+                <span class="section-title">精选歌单</span>
+                <span class="gengduo">更多</span>
+            </h1>
+            <div class="jing-list-a">
+                <div class="jing-list-a-a">
+                    <img src="images/b01.jpg" alt="" height="330px">
+                    <h5>说唱摇滚: 唤醒内心热情激昂</h5>
+                    <div class="jin-a">
+                        <span class="jing-icon"></span><!--用span引入图标-->
+                        <h6><span>5017.0万</span></h6>
+                    </div>
+                </div>
+                <div class="jing-list-a-b">
+                    <div class="jin">
+                        <img src="images/b02.jpg" alt="" width="135px">
+                        <h5>复古的浪漫至死不渝 "时代巡回演唱会"</h5>
+                        <div class="jin-a">
+                            <span class="jing-icon"></span><!--用span引入图标-->
+                            <h6><span>578.95万</span></h6>
+                        </div>
+                    </div>
+                    <div class="jin">
+                        <img src="images/b03.jpg" alt="" width="135px">
+                        <h5>[爵士恋歌]沉溺性感携永梦境asas</h5>
+                        <div class="jin-a">
+                            <span class="jing-icon"></span><!--用span引入图标-->
+                            <h6><span>239.20万</span></h6>
+                        </div> 
+                     </div>               
+                     <div class="jin">
+                        <img src="images/b04.jpg" alt="" width="135px">
+                        <h5>好听不过时的歌</h5>
+                        <div class="jin-a">
+                            <span class="jing-icon"></span><!--用span引入图标-->
+                            <h6><span>90.6万</span></h6>
+                        </div>
+                    </div>
+                    <div class="jin">
+                        <img src="images/包.jpg" alt="" width="135px">
+                        <h5>欧美轻柔||开口就沦陷音乐</h5>
+                        <div class="jin-a">
+                            <span class="jing-icon"></span><!--用span引入图标-->
+                            <h6><span>153.4万</span></h6>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hot-list">
+            <h1 class="gengduo">
+                <span class="section-title">热门榜单</span>
+                <span class="gengduo">更多</span>
+            </h1>
+            <div class="hot-list-a">
+                <div class="hot-list-a-a">
+                    <div class="hot-list-a-a-01">
+                        <h4>飙升榜</h4>
+                    </div>
+                    <div class="hot-list-a-a-02">
+                        <ol>
+                            <li>张碧晨、黄子弘凡 - 天…</li>
+                            <li>韩小欠 - 我曾经发了疯…</li>
+                            <li>王木木 - 心似烟火 (我…</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="hot-list-a-b">
+                    <div class="hot-list-a-b-01">
+                        <h4>TOP500</h4>
+                    </div>
+                    <div class="hot-list-a-b-02">
+                        <ol>
+                            <li>菲菲公主（陆绮菲） - …</li>
+                            <li>燕宝儿 - 我曾经发了疯…</li>
+                            <li>丈夫 - 背着风流泪</li>
+                    </div>
+                </div>
+                <div class="hot-list-a-c">
+                    <div class="hot-list-a-c-01">
+                        <h4>抖音热歌榜</h4>
+                    </div>
+                    <div class="hot-list-a-c-02">
+                        <ol>
+                            <li>ZaZaZsu 啊咂苏 - 爱河</li>
+                            <li>四熹丸子 - 推开世界的…</li>
+                            <li>en（王翊恩） - 爱我还是…</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </section>
+     <section id="section2">
+            <div class="new-song">
+                <div class="section2-header">
+                    <h1><span class="section-title">新歌首发</span></h1>
+                    <ul class="new-song-country">
+                        <li><div class="list-fist-title">韩国</div></li>
+                        <li>华语</li>
+                        <li>欧美</li>
+                        <li>日本</li>
+                    </ul>
+                <span class="gengduo">换页</span>
+                </div>
+                <div class="all-pictures">
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/01.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>落日未眠</h5>
+                            <p class="small-p">魏婧祎</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/02.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>你能听到吗</h5>
+                            <p class="small-p">TOP 登陆少年组合</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/03.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>送亲歌</h5>
+                            <p class="small-p">巴雅</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/04.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>背着风流泪</h5>
+                            <p class="small-p">丈夫</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/05.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>心似烟火</h5>
+                            <p class="small-p">苏星婕</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/06.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>误闯</h5>
+                            <p class="small-p">半吨兄弟</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/07.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>你还没有走远 我便开始...</h5>
+                            <p class="small-p">田园</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/08.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>我真的想醉</h5>
+                            <p class="small-p">燕宝儿</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/09.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>假装自己很幸福</h5>
+                            <p class="small-p">王娜</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                    <div class="new-picture">
+                        <div class="new-picture-img"><img src="images/section2/new-song/10.jpg" alt=""></div>
+                        <div class="new-song-title">
+                            <h5>夏天的风</h5>
+                            <p class="small-p">赵乃吉</p>
+                        </div>
+                        <div class="new-song-icon">
+                            <span class="new-song-icon01"></span>
+                            <span class="new-song-icon02"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="recommend-MV">
+                <h1 class="gengduo">
+                    <span style="font-weight: 600;">推荐MV</span>
+                    <span class="gengduo">更多</span>
+                </h1>
+                <div class="recommend-MV-a">
+                    <div class="recommend-MV-a-01">
+                        <img width="315px" height="160px" src="images/section2/new-song/02.jpg"></img>
+                        <div class="recommend-MV-title">
+                            <h5>Drive</h5>
+                            <p class="small-p">Ed Sheeran</p>
+                        </div>
+                    </div>
+                    <div class="recommend-MV-a-02">
+                        <div class="recommend-MV-a-02-01">
+                            <img width="145px" height="105px" src="images/b03.jpg"></img>
+                            <div class="recommend-MV-title">
+                                <h5>好糟糕的派对</h5>
+                                <p class="small-p">张震岳</p>
+                            </div>
+                        </div>
+                        <div class="recommend-MV-a-02-02">
+                            <img width="145px" height="105px" src="images/包.jpg" alt="无法显示"></img>
+                            <div class="recommend-MV-title">
+                                <h5>心事</h5>
+                                <p class="small-p">周深</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+     </section>
+     <section id="section3">
+        <div class="section3-a">
+                <div class="section3-header">
+                    <h1><span class="section-title">听书精选</span></h1>
+                    <ul class="new-song-country section3-ul">
+                        <li><div class="list-fist-title">热门</div></li>
+                        <li>小说</li>
+                        <li>儿童</li>
+                        <li>相声</li>
+                        <li>情感</li>
+                    </ul>
+                    <span class="gengduo">换页</span>
+                </div>
+                <div class="listen-book">
+                    <div class="listen-book-a">
+                        <div class="listen-book-img"><img src="images/section3/01.jpg" alt=""></div>
+                        <div class="listen-book-title">
+                            <h5 class="listen-book-h5">凡人修仙传 | 动漫剧情...</h5>
+                            <p class="small-p">微媒有道vv</p>
+                        </div>
+                        <span class="listen-icon"></span>
+                        <h6>8165.6万</h6>
+                    </div>
+                    <div class="listen-book-a">
+                        <div class="listen-book-img"><img src="images/section3/02.jpg" alt=""></div>
+                        <div class="listen-book-title">
+                            <h5 class="listen-book-h5">乱世枭雄 | 单田芳评书</h5>
+                            <p class="small-p">单田芳</p>
+                        </div>
+                        <span class="listen-icon"></span>
+                        <h6>1.5亿</h6>
+                    </div>
+                    <div class="listen-book-a">
+                        <div class="listen-book-img"><img src="images/section3/03.jpg" alt=""></div>
+                        <div class="listen-book-title">
+                            <h5 class="listen-book-h5">程一电台</h5>
+                            <p class="small-p">程一</p>
+                        </div>
+                        <span class="listen-icon"></span>
+                        <h6>1.4亿</h6>
+                    </div>
+                    <div class="listen-book-a">
+                        <div class="listen-book-img"><img src="images/section3/04.jpg" alt=""></div>
+                        <div class="listen-book-title">
+                            <h5 class="listen-book-h5">盗墓笔记 | 全网独家 &...</h5>
+                            <p class="small-p">周建龙 | 中广影音</p>
+                        </div>
+                        <span class="listen-icon"></span>
+                        <h6>2.6亿</h6>
+                    </div>
+                    <div class="listen-book-a">
+                        <div class="listen-book-img"><img src="images/section3/05.jpg" alt=""></div>
+                        <div class="listen-book-title">
+                            <h5 class="listen-book-h5">天津卫视・德云社相声晚...</h5>
+                            <p class="small-p">华语群星</p>
+                        </div>
+                        <span class="listen-icon"></span>
+                        <h6>2204.04万</h6>
+                    </div>
+                    <div class="listen-book-a">
+                        <div class="listen-book-img"><img src="images/section3/06.jpg" alt=""></div>
+                        <div class="listen-book-title">
+                            <h5 class="listen-book-h5">猴子警长探案记第 1-2 季...</h5>
+                            <p class="small-p">宝宝巴士</p>
+                        </div>
+                        <span class="listen-icon"></span>
+                        <h6>1.7亿</h6>
+                    </div>
+                </div>
+        </div>
+     </section>
+     <section id="section4">
+        <div class="section4-header">
+            <h1 class="section-title">热门频道</h1>
+            <p class="gengduo">更多</p>
+        </div>
+        <div class="section4-a">
+           <div class="section4-a-img">
+                <div class="section4-img"><img src="images/popular channels/01.jpg" alt=""></div>
+                <p class="section4-a-img-title">那年MP3里的歌</p>
+           </div>
+           <div class="section4-a-img">
+                <div class="section4-img"><img src="images/popular channels/02.jpg" alt=""></div>
+                <p class="section4-a-img-title">中文DJ</p>
+           </div>
+           <div class="section4-a-img">
+                <div class="section4-img"><img src="images/popular channels/03.png" alt=""></div>
+                <p class="section4-a-img-title">百听不厌英文歌</p>
+           </div>
+           <div class="section4-a-img">
+                <div class="section4-img"><img src="images/popular channels/04.jpg" alt=""></div>
+                <p class="section4-a-img-title">0.8x慢速</p>
+           </div>
+           <div class="section4-a-img">
+                <div class="section4-img"><img src="images/popular channels/05.jpg" alt=""></div>
+                <p class="section4-a-img-title">广场舞</p>
+           </div>
+           <div class="section4-a-img">
+                <div class="section4-img"><img src="images/popular channels/06.jpg" alt=""></div>
+                <p class="section4-a-img-title">安静</p>
+           </div> 
+        </div>
+     </section>
+     <section id="section5">
+        <div class="section5-header">
+            <h1 class="section-title">热门歌手</h1>
+            <ul class="hot-people-ul new-song-country">
+                <li><div class="list-fist-title">华语</div></li>
+                <li>欧美</li>
+                <li>日韩</li>
+            </ul>
+            <span class="gengduo1">更多</span>
+        </div>
+        <div class="section5-a">
+           <div class="section5-a-01">
+                <div class="section5-img"><img src="images/hot people/01.png" alt=""></div>
+                <p class="section5-p">周杰伦</p>
+           </div>
+           <div class="section5-a-01">
+                <div class="section5-img"><img src="images/hot people/02.jpg" alt=""></div>
+                <p class="section5-p">林俊杰</p>
+           </div>
+           <div class="section5-a-01">
+                <div class="section5-img"><img src="images/hot people/03.jpg" alt=""></div>
+                <p class="section5-p">G.E.M.邓紫棋</p>
+           </div>
+           <div class="section5-a-01">
+                <div class="section5-img"><img src="images/hot people/04.jpg" alt=""></div>
+                <p class="section5-p">薛之谦</p>
+           </div>
+           <div class="section5-a-01">
+                <div class="section5-img"><img src="images/hot people/05.jpg" alt=""></div>
+                <p class="section5-p">凤凰传奇</p>
+           </div>
+        </div>
+     </section>
+     <section id="section6">
+        <div class="section6-header">
+            <h1 class="section-title">推荐内容</h1>
+        </div>
+        <div class="section6-a">
+            <ul class="section6-a-ul">
+                <li class="section6-a-li"><a href="">白眉大侠</a></li>
+                <li class="section6-a-li"><a href="">茅山捉鬼人</a></li>
+                <li class="section6-a-li"><a href="">夜听 FM</a></li>
+                <li class="section6-a-li"><a href="">贝瓦故事 </a></li>
+                <li class="section6-a-li"><a href="">文武贝流行钢琴 (1)</a></li>
+                <li class="section6-a-li"><a href="">郭德纲</a></li>
+                <li class="section6-a-li"><a href="">原创静心舒缓纯音乐</a></li>
+                <li class="section6-a-li"><a href="">黑水公园</a></li>
+                <li class="section6-a-li"><a href="">舒缓电台</a></li>
+                <li class="section6-a-li"><a href="">晚安故事盒子</a></li>
+                <li class="section6-a-li"><a href="">哄睡故事</a></li>
+                <li class="section6-a-li"><a href="">隋唐演义</a></li>
+                <li class="section6-a-li"><a href="">程一电台</a></li>
+                <li class="section6-a-li"><a href="">宝宝巴士儿歌</a></li>
+                <li class="section6-a-li"><a href="">这首歌，等你来听</a></li>
+                <li class="section6-a-li"><a href="">斗罗大陆</a></li>
+                <li class="section6-a-li"><a href="">水浒传</a></li>
+                <li class="section6-a-li"><a href="">星空下的钢琴曲 1</a></li>
+                <li class="section6-a-li"><a href="">盗墓笔记</a></li>
+                <li class="section6-a-li"><a href="">抬棺匠</a></li>
+                <li class="section6-a-li"><a href="">晚安故事盒子</a></li>
+            </ul>
+        </div>
+     </section>
+     <div class="fixed-box">
+        <a class="home-a" href="#home">
+            <div class="home-arrow"></div>
+            <p class="home-p">返回顶部</p>
+        </a>
+     </div>
+   </main>
+   <footer>
+        <div></div>
+   </footer>
+</body>
+</html>

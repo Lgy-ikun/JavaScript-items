@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>云上家居</title>
+	<link rel="stylesheet" href="./css/css.css">
+	<link rel="stylesheet" href="./css/swiper-bundle.min.css">
+</head>
+
+<body>
+	<header>
+		<nav>
+			<div class="logo">云上家居</div>
+			<ul class="menu">
+				<li><a href="./index.html">首页</a></li>
+				<li><a href="./product.html">产品展示</a>
+					<ul class="submenu">
+						<li><a href="#">产品展示一</a></li>
+
+					</ul>
+				</li>
+				<li><a href="./about.html">关于我们</a>
+				</li>
+				<li><a href="./contact.html">联系我们</a></li>
+				<li><a href="./login.html">登录/注册</a></li>
+			</ul>
+		</nav>
+
+	</header>
+	<div id="banner">
+
+		<div class="swiper">
+			<div class="swiper-wrapper">
+				<div class="swiper-slide"><img src="./images/b1.jpg" alt=""></div>
+				<div class="swiper-slide"><img src="./images/b1.jpg" alt=""></div>
+				<div class="swiper-slide"><img src="./images/b1.jpg" alt=""></div>
+			</div>
+			<!-- 如果需要分页器 -->
+			<div class="swiper-pagination"></div>
+
+			<!-- 如果需要导航按钮 -->
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-button-next"></div>
+		</div>
+
+
+	</div>
+
+
+	<div class="main bang">
+		<div class="index-title">
+			<h2>热门产品介绍</h3>
+				<p>re men chan pin jie shao</p>
+		</div>
+
+		<div class="index-top1">
+			<div class="index-top1-img">
+				<a href="#"><img src="./images/g1.jpg" alt="" style="width: 100%;height: 100%;"></a>
+
+			</div>
+			<div class="index-top1-right">
+
+				<div class="top1-content">
+					<h3>云上家居</h3>
+					<p>我们专注于创新和设计，致力于将最新的家居趋势和优质产品带给每一位顾客。通过我们直观的网站和个性化服务，顾客可以轻松找到适合其独特风格和预算的家具和装饰品。</p>
+				</div>
+			</div>
+		</div>
+		<div class="index-top2">
+			<div class="index-top2-main">
+
+				<div class="index-top1-img">
+					<a href="#"><img src="./images/g7.jpg" alt="" style="width: 100%;height: 100%;"></a>
+
+				</div>
+				<div class="index-top2-right">
+					<h3>家，从云端开始 </h3>
+					<div>云上家居，您梦想中的家园</div>
+					<p>我们专注于创新和设计，致力于将最新的家居趋势和优质产品带给每一位顾客。通过我们直观的网站和个性化服务，顾客可以轻松找到适合其独特风格和预算的家具和装饰品。</p>
+
+					<a href="#" class="banner-button">查看详情</a>
+				</div>
+			</div>
+		</div>
+
+
+
+	</div>
+
+
+
+	<footer>
+		云上家居版权所有
+	</footer>
+	<script src="./js/swiper-bundle.min.js"></script>
+	<script>
+		var mySwiper = new Swiper('.swiper', {
+
+			loop: true, // 循环模式选项
+			autoplay: {
+				delay: 3000
+			},
+
+			// 如果需要分页器
+			pagination: {
+				el: '.swiper-pagination',
+			},
+
+			// 如果需要前进后退按钮
+			navigation: {
+				nextEl: '.swiper-button-next',
+				prevEl: '.swiper-button-prev',
+			},
+
+			// 如果需要滚动条
+			scrollbar: {
+				el: '.swiper-scrollbar',
+			},
+		})        
+	</script>
+
+</body>
+
+</html>
